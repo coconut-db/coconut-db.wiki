@@ -123,7 +123,7 @@ Then Client runs the following CLI command:
 GET -5 Jay
 ````
 
-DB returns the latest attributes for given key sorted by arrival:
+DB returns the last 5 history for given key sorted by arrival:
 
 | Key (hash)   | Attribute (string) | Value (byte) |
 |--------------|--------------------|--------------|
