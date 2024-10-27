@@ -75,18 +75,20 @@ SET jay::job=Engineer
 
 Data stored as instructions:
 
-| Parent Key (string) | Sub Key (string) | Value (byte)              | creator  <internal_only> | Nano-Second (number)<internal_only> | Modify Operation [SET,DEL] <internal_only> |
-|---------------------|------------------|---------------------------|--------------------------|-------------------------------------|--------------------------------------------|
-| jay                 | name             | Jay                       | Client_1                 | 123                                 | SET                                        |
-| jay                 | last_name        | Ehsaniara                 | Client_1                 | 123                                 | SET                                        |
-| jay                 | job              | Engineer                  | Client_1                 | 123                                 | SET                                        |
-| jay::address        | address          | [sub_key] <internal_only> | Client_1                 | 125                                 | SET                                        |
-| jay::address        | city             | Los Angeles               | Client_1                 | 125                                 | SET                                        |
-| jay::address        | state            | CA                        | Client_1                 | 125                                 | SET                                        |
-| jay                 | job              | Developer                 | Client_1                 | 126                                 | SET                                        |
-| jay                 | job              | Manager                   | Client_1                 | 127                                 | SET                                        |
-| jay                 | job              | Coder                     | Client_1                 | 128                                 | SET                                        |
-| jay                 | job              | Engineer                  | Client_1                 | 129                                 | SET                                        |
+io : internal only
+
+| Parent Key (string) | Sub Key (string) | Value (byte)  | creator  [io] | Nano-Second (number) [io] | Modify Operation [SET,DEL] [io] |
+|---------------------|------------------|---------------|---------------|---------------------------|---------------------------------|
+| jay                 | name             | Jay           | Client_1      | 123                       | SET                             |
+| jay                 | last_name        | Ehsaniara     | Client_1      | 123                       | SET                             |
+| jay                 | job              | Engineer      | Client_1      | 123                       | SET                             |
+| jay::address        | address          | [[sub_key]]() | Client_1      | 125                       | SET                             |
+| jay::address        | city             | Los Angeles   | Client_1      | 125                       | SET                             |
+| jay::address        | state            | CA            | Client_1      | 125                       | SET                             |
+| jay                 | job              | Developer     | Client_1      | 126                       | SET                             |
+| jay                 | job              | Manager       | Client_1      | 127                       | SET                             |
+| jay                 | job              | Coder         | Client_1      | 128                       | SET                             |
+| jay                 | job              | Engineer      | Client_1      | 129                       | SET                             |
 
 Then Client runs the following CLI command:
 
