@@ -9,15 +9,15 @@ example:
 * [P) Primary]() [Write & Read]
 * R) Replica [Read Only]
 
- Host 1           | Host 2       | Host 3        
-------------------|--------------|---------------
- [Block A (P)]() | .. A (R)     | .. A (R)      
- .. B (R)         | [.. B (P)]() | .. B (R)      
- .. C (R)         | .. C (R)     | [.. C (P)]() 
- [.. D (P)]()    | .. D (R)     | .. D (R)      
- .. E (R)         | [.. E (P)]() | .. E (R)      
+| Host 1          | Host 2       | Host 3       |
+|-----------------|--------------|--------------|
+| [Block A (P)]() | .. A (R)     | .. A (R)     |
+| .. B (R)        | [.. B (P)]() | .. B (R)     |
+| .. C (R)        | .. C (R)     | [.. C (P)]() |
+| [.. D (P)]()    | .. D (R)     | .. D (R)     |
+| .. E (R)        | [.. E (P)]() | .. E (R)     |
 
-Note: there is only one Primary Block but many Replicas in the cluster 
+Note: there is only one Primary Block but many Replicas in the cluster
 
 ### Block-Shards Meta Space
 
@@ -25,7 +25,7 @@ Each **Block-Shard** has its own dictionary to use as look-up for Metadata. It i
 Metadata related to records.  
 List of all objects, basically a key-value storage of following items:
 
-* [Key] or Block-Shard-ID
+* [Key] or Block-Shard-ID (unique)
 * ObjectType
 * Create Timestamp
 * Last Update Timestamp
@@ -42,13 +42,13 @@ The Block Shards Table (BST) is asynchronously updated as new block-shards added
 
 example:
 
- Block Shard ID | Address                             
-----------------|-------------------------------------
- Block A        | [[P]]() Host 1 , [R] Host 2, [R] Host 3 
- Block B        | [R] Host 1 , [[P]]() Host 2, [R] Host 3 
- Block C        | [R] Host 1 , [R] Host 2, [[P]]() Host 3 
- Block D        | [[P]]() Host 1 , [R] Host 2, [R] Host 3 
- Block E        | [R] Host 1 , [[P]]() Host 2, [R] Host 3 
+| Block Shard ID | Address                                 |
+|----------------|-----------------------------------------|
+| Block A        | [[P]]() Host 1 , [R] Host 2, [R] Host 3 |
+| Block B        | [R] Host 1 , [[P]]() Host 2, [R] Host 3 |
+| Block C        | [R] Host 1 , [R] Host 2, [[P]]() Host 3 |
+| Block D        | [[P]]() Host 1 , [R] Host 2, [R] Host 3 |
+| Block E        | [R] Host 1 , [[P]]() Host 2, [R] Host 3 |
 
 ### Object Type
 
@@ -56,6 +56,39 @@ Supported data structures:
 
 * Hash Table
 * Sorted Table
+
+### Data Structure
+
+Client runs the following commands:
+
+````text
+SET "name"="jay" , "last_name"="ehsaniara" , "job"="Engineer" KEY Jay
+
+SET job=Developer KEY user
+````
+
+Data stored as instructions:
+
+| Key (hash) | Attribute (string) | Value (byte)     | creator  {internal_only} | Score (number)[Nano-Second] {internal_only} | Modify Operation [SET,DEL] {internal_only} |
+|------------|--------------------|------------------|--------------------------|---------------------------------------------|--------------------------------------------|
+| 0xDC9      | name               | (Byte) Jay       | Client 0x2               | 123                                         | SET                                        |
+| 0xDC9      | last_name          | (Byte) Ehsaniara | Client 0x2               | 124                                         | SET                                        |
+| 0xDC9      | job                | (Byte) Engineer  | Client 0x2               | 125                                         | SET                                        |
+| 0xDC9      | job                | (Byte) Developer | Client 0x2               | 126                                         | SET                                        |
+
+Then Client runs the following command:
+
+````text
+GET Jay
+````
+
+DB returns the latest attributes for given key sorted by arrival:
+
+| Key (hash) | Attribute (string) | Value (byte) |
+|------------|--------------------|--------------|
+| 0xDC9      | name               | Jay          |
+| 0xDC9      | last_name          | Ehsaniara    |
+| 0xDC9      | job                | Developer    |
 
 ### OS Level Memory Blocking
 
