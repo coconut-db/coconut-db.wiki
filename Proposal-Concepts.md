@@ -36,9 +36,9 @@ List of all objects, basically a key-value storage of following items:
 
 ### Block Shards Table
 
-It is a key value pair data structure that can reside at every host entry and clients to address the block-shards
-location in your network so client can use the shortest path to access the write or reads block-shards.
-The Block Shards Table (BST) is asynchronously updated as new block-shards added or remove in the hosts.
+It is a key value pair data structure that can reside at every host entry and clients to address the `block-shards`
+location in your network so the client can use the shortest path to access the write or read `block-shards`.
+The Block Shards Table (BST) is asynchronously updated as new `block-shards` are added or removed in the hosts.
 
 example:
 
@@ -59,36 +59,66 @@ Supported data structures:
 
 ### Data Structure
 
-Client runs the following commands:
+Client runs the following CLI commands:
 
 ````text
-SET "name"="jay" , "last_name"="ehsaniara" , "job"="Engineer" KEY Jay
+SET jay::name=Jay , jay::last_name=Ehsaniara , jay::job=Engineer
 
-SET job=Developer KEY user
+SET jay::address::city=Los Angeles
+SET jay::address::state=CA
+
+SET jay::job=Developer
+SET jay::job=Manager
+SET jay::job=Coder
+SET jay::job=Engineer
 ````
 
 Data stored as instructions:
 
-| Key (hash) | Attribute (string) | Value (byte)     | creator  {internal_only} | Score (number)[Nano-Second] {internal_only} | Modify Operation [SET,DEL] {internal_only} |
-|------------|--------------------|------------------|--------------------------|---------------------------------------------|--------------------------------------------|
-| 0xDC9      | name               | (Byte) Jay       | Client 0x2               | 123                                         | SET                                        |
-| 0xDC9      | last_name          | (Byte) Ehsaniara | Client 0x2               | 124                                         | SET                                        |
-| 0xDC9      | job                | (Byte) Engineer  | Client 0x2               | 125                                         | SET                                        |
-| 0xDC9      | job                | (Byte) Developer | Client 0x2               | 126                                         | SET                                        |
+| Parent Key (hash) | Sub Key (string) | Value (byte)       | creator  <internal_only> | Score (number)[Nano-Second] <internal_only> | Modify Operation [SET,DEL] <internal_only> |
+|-------------------|------------------|--------------------|--------------------------|---------------------------------------------|--------------------------------------------|
+| jay               | name             | (Byte) Jay         | Client_1                 | 123                                         | SET                                        |
+| jay               | last_name        | (Byte) Ehsaniara   | Client_1                 | 123                                         | SET                                        |
+| jay               | job              | (Byte) Engineer    | Client_1                 | 123                                         | SET                                        |
+| jay               | address          | null               | Client_1                 | 125                                         | SET                                        |
+| jay::address      | city             | (Byte) Los Angeles | Client_1                 | 125                                         | SET                                        |
+| jay::address      | state            | (Byte) CA          | Client_1                 | 125                                         | SET                                        |
+| jay               | job              | (Byte) Developer   | Client_1                 | 126                                         | SET                                        |
+| jay               | job              | (Byte) Manager     | Client_1                 | 127                                         | SET                                        |
+| jay               | job              | (Byte) Coder       | Client_1                 | 128                                         | SET                                        |
+| jay               | job              | (Byte) Engineer    | Client_1                 | 129                                         | SET                                        |
 
-Then Client runs the following command:
+Then Client runs the following CLI command:
 
 ````text
-GET Jay
+GET jay
 ````
 
-DB returns the latest attributes for given key sorted by arrival:
+DB returns the latest attributes for the given key sorted by arrival:
 
 | Key (hash) | Attribute (string) | Value (byte) |
 |------------|--------------------|--------------|
 | 0xDC9      | name               | Jay          |
 | 0xDC9      | last_name          | Ehsaniara    |
-| 0xDC9      | job                | Developer    |
+| 0xDC9      | job                | Engineer     |
+
+Then Client runs the following CLI command:
+
+````text
+GET -5 Jay
+````
+
+DB returns the latest attributes for the given key sorted by arrival:
+
+| Key (hash) | Attribute (string) | Value (byte)     |
+|------------|--------------------|------------------|
+| 0xDC9      | name               | (Byte) Jay       |
+| 0xDC9      | last_name          | (Byte) Ehsaniara |
+| 0xDC9      | job                | (Byte) Engineer  |
+| 0xDC9      | job                | (Byte) Developer |
+| 0xDC9      | job                | (Byte) Manager   |
+| 0xDC9      | job                | (Byte) Coder     |
+| 0xDC9      | job                | (Byte) Engineer  |
 
 ### OS Level Memory Blocking
 
