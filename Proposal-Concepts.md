@@ -77,18 +77,18 @@ Data stored as instructions:
 
 io : internal only
 
-| Parent Key (string) | Sub Key (string) | Value (byte)  | creator  [io] | Nano-Second (number) [io] | Modify Operation [SET,DEL] [io] |
-|---------------------|------------------|---------------|---------------|---------------------------|---------------------------------|
-| jay                 | name             | Jay           | Client_1      | 123                       | SET                             |
-| jay                 | last_name        | Ehsaniara     | Client_1      | 123                       | SET                             |
-| jay                 | job              | Engineer      | Client_1      | 123                       | SET                             |
-| jay                 | address          | [[sub_key]]() | Client_1      | 125                       | SET                             |
-| jay::address        | city             | Los Angeles   | Client_1      | 125                       | SET                             |
-| jay::address        | state            | CA            | Client_1      | 125                       | SET                             |
-| jay                 | job              | Developer     | Client_1      | 126                       | SET                             |
-| jay                 | job              | Manager       | Client_1      | 127                       | SET                             |
-| jay                 | job              | Coder         | Client_1      | 128                       | SET                             |
-| jay                 | job              | Engineer      | Client_1      | 129                       | SET                             |
+| hash key [io] | Parent Key (string) | Sub Key (string) | Value (byte)  | creator  [io] | Nano-Second (number) [io] | Modify Operation [SET,DEL] [io] |
+|---------------|---------------------|------------------|---------------|---------------|---------------------------|---------------------------------|
+| 0x1EA0        | jay                 | name             | Jay           | Client_1      | 123                       | SET                             |
+| 0x1EA0        | jay                 | last_name        | Ehsaniara     | Client_1      | 123                       | SET                             |
+| 0x1EA0        | jay                 | job              | Engineer      | Client_1      | 123                       | SET                             |
+| 0x1EA0        | jay                 | address          | [[sub_key]]() | Client_1      | 125                       | SET                             |
+| 0x47C3        | jay::address        | city             | Los Angeles   | Client_1      | 125                       | SET                             |
+| 0x47C3        | jay::address        | state            | CA            | Client_1      | 125                       | SET                             |
+| 0x1EA0        | jay                 | job              | Developer     | Client_1      | 126                       | SET                             |
+| 0x1EA0        | jay                 | job              | Manager       | Client_1      | 127                       | SET                             |
+| 0x1EA0        | jay                 | job              | Coder         | Client_1      | 128                       | SET                             |
+| 0x1EA0        | jay                 | job              | Engineer      | Client_1      | 129                       | SET                             |
 
 Then Client runs the following CLI command:
 
