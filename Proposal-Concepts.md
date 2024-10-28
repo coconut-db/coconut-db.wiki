@@ -82,7 +82,7 @@ io : internal only
 | jay                 | name             | Jay           | Client_1      | 123                       | SET                             |
 | jay                 | last_name        | Ehsaniara     | Client_1      | 123                       | SET                             |
 | jay                 | job              | Engineer      | Client_1      | 123                       | SET                             |
-| jay::address        | address          | [[sub_key]]() | Client_1      | 125                       | SET                             |
+| jay                 | address          | [[sub_key]]() | Client_1      | 125                       | SET                             |
 | jay::address        | city             | Los Angeles   | Client_1      | 125                       | SET                             |
 | jay::address        | state            | CA            | Client_1      | 125                       | SET                             |
 | jay                 | job              | Developer     | Client_1      | 126                       | SET                             |
