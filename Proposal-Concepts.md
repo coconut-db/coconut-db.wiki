@@ -2,53 +2,42 @@
 
 ## Proposal Concepts
 
-### Block-Shards
+CoconutDB is distributed Key Value pair In-Memory DataBase (Optional strong consultancy).
 
-example:
+### Block-Shards Or Bucket
 
-* [P) Primary]() [Write & Read]
-* R) Replica [Read Only]
+Data **CoconutDB** this DataBase divided into many Block Shards to create performance and minimize the syc lock pauses.
 
-| Host 1          | Host 2       | Host 3       |
-|-----------------|--------------|--------------|
-| [Block A (P)]() | .. A (R)     | .. A (R)     |
-| .. B (R)        | [.. B (P)]() | .. B (R)     |
-| .. C (R)        | .. C (R)     | [.. C (P)]() |
-| [.. D (P)]()    | .. D (R)     | .. D (R)     |
-| .. E (R)        | [.. E (P)]() | .. E (R)     |
+Block Shards are contains, keys with same **CRC16** hash.
 
-Note: there is only one Primary Block but many Replicas in the cluster
+| Block Shard of 0X0001                     |
+|-------------------------------------------|
+| Key: Jay-01 Which CRC-16(Jay-01) = 0X0001 |
+| Key: Jay-02 Which CRC-16(Jay-02) = 0X0001 |
+| Key: Jay-03 Which CRC-16(Jay-03) = 0X0001 |
+| Key: Jay-04 Which CRC-16(Jay-04) = 0X0001 |
+| Key: Jay-05 Which CRC-16(Jay-05) = 0X0001 |
+
+Commands are send and stored as an instruction with respect of client location and nanosecond timestamp.
+
+| hash key | Parent Key (string) | Sub Key (string) | Value (byte) | Creator (string) | Atomic Nano-Second (number) | Quorum (bool) |
+|----------|---------------------|------------------|--------------|------------------|-----------------------------|---------------|
+| 0x1EA0   | jay                 | name             | Jay          | Client_1         | ............123             | true          |
+| 0x1EA0   | jay                 | last_name        | Ehsaniara    | Client_1         | ............123             | true          |
+| 0x1EA0   | jay                 | job              | Engineer     | Client_1         | ............123             | true          |
+| 0x1EA0   | jay                 | address          | [0x47C3]()   | Client_3         | ............125             | true          |
+| 0x47C3   | jay::address        | city             | Los Angeles  | Client_3         | ............125             | true          |
+| 0x47C3   | jay::address        | state            | CA           | Client_3         | ............125             | true          |
+
+once the instruction received it get sent to other replicas and flushed from instruction table to storage table (
+in-memory) and once it got quorum, it will be removed from instruction table.
+
+Commands are: _SET_, _GET_, _DEL_
 
 ### Block-Shards Meta Space
 
 Each **Block-Shard** has its own dictionary to use as look-up for Metadata. It is a Look-up key-value storage to store
-Metadata related to records.  
-List of all objects, basically a key-value storage of following items:
-
-* [Key] or Block-Shard-ID (unique)
-* ObjectType
-* Create Timestamp
-* Last Update Timestamp
-* Last Read Timestamp
-* Last Commit Timestamp
-* Storage Type [Hot, Cold]
-* Time To Leave [TTL]
-
-### Block Shards Table
-
-It is a key value pair data structure that can reside at every host entry and clients to address the block-shards
-location in your network so client can use the shortest path to access the write or reads block-shards.
-The Block Shards Table (BST) is asynchronously updated as new block-shards added or remove in the hosts.
-
-example:
-
-| Block Shard ID | Address                                 |
-|----------------|-----------------------------------------|
-| Block A        | [[P]]() Host 1 , [R] Host 2, [R] Host 3 |
-| Block B        | [R] Host 1 , [[P]]() Host 2, [R] Host 3 |
-| Block C        | [R] Host 1 , [R] Host 2, [[P]]() Host 3 |
-| Block D        | [[P]]() Host 1 , [R] Host 2, [R] Host 3 |
-| Block E        | [R] Host 1 , [[P]]() Host 2, [R] Host 3 |
+Metadata related to records.
 
 ### Object Type
 
@@ -75,18 +64,18 @@ SET jay::job=Engineer
 
 Data stored as instructions:
 
-| hash key | Parent Key (string) | Sub Key (string) | Value (byte) | creator  | Nano-Second (number) | Modify Operation [SET,DEL] |
-|----------|---------------------|------------------|--------------|----------|----------------------|----------------------------|
-| 0x1EA0   | jay                 | name             | Jay          | Client_1 | 123                  | SET                        |
-| 0x1EA0   | jay                 | last_name        | Ehsaniara    | Client_1 | 123                  | SET                        |
-| 0x1EA0   | jay                 | job              | Engineer     | Client_1 | 123                  | SET                        |
-| 0x1EA0   | jay                 | address          | [0x47C3]()   | Client_1 | 125                  | SET                        |
-| 0x47C3   | jay::address        | city             | Los Angeles  | Client_1 | 125                  | SET                        |
-| 0x47C3   | jay::address        | state            | CA           | Client_1 | 125                  | SET                        |
-| 0x1EA0   | jay                 | job              | Developer    | Client_1 | 126                  | SET                        |
-| 0x1EA0   | jay                 | job              | Manager      | Client_1 | 127                  | SET                        |
-| 0x1EA0   | jay                 | job              | Coder        | Client_1 | 128                  | SET                        |
-| 0x1EA0   | jay                 | job              | Engineer     | Client_1 | 129                  | SET                        |
+| hash key | Parent Key (string) | Sub Key (string) | Value (byte) | creator  | Atomic Nano-Second (number) | Modify Operation [SET,DEL] |
+|----------|---------------------|------------------|--------------|----------|-----------------------------|----------------------------|
+| 0x1EA0   | jay                 | name             | Jay          | Client_1 | ............123             | SET                        |
+| 0x1EA0   | jay                 | last_name        | Ehsaniara    | Client_1 | ............123             | SET                        |
+| 0x1EA0   | jay                 | job              | Engineer     | Client_1 | ............123             | SET                        |
+| 0x1EA0   | jay                 | address          | [0x47C3]()   | Client_1 | ............125             | SET                        |
+| 0x47C3   | jay::address        | city             | Los Angeles  | Client_1 | ............125             | SET                        |
+| 0x47C3   | jay::address        | state            | CA           | Client_1 | ............125             | SET                        |
+| 0x1EA0   | jay                 | job              | Developer    | Client_2 | ............126             | SET                        |
+| 0x1EA0   | jay                 | job              | Manager      | Client_3 | ............127             | SET                        |
+| 0x1EA0   | jay                 | job              | Coder        | Client_2 | ............128             | SET                        |
+| 0x1EA0   | jay                 | job              | Engineer     | Client_1 | ............129             | SET                        |
 
 Then Client runs the following CLI command:
 
@@ -114,26 +103,6 @@ DB returns the latest attributes for given key sorted by arrival:
 |--------------|------------------|--------------|
 | jay::address | city             | Los Angeles  |
 | jay::address | state            | CA           |
-
-Then Client runs the following CLI command:
-
-````text
-GET -5 Jay
-````
-
-DB returns the last 5 history for given key sorted by arrival:
-
-| Key (hash)   | Attribute (string) | Value (byte) |
-|--------------|--------------------|--------------|
-| jay          | name               | Jay          |
-| jay          | last_name          | Ehsaniara    |
-| jay          | job                | Engineer     |
-| jay::address | city               | Los Angeles  |
-| jay::address | state              | CA           |
-| jay          | job                | Developer    |
-| jay          | job                | Manager      |
-| jay          | job                | Coder        |
-| jay          | job                | Engineer     |
 
 ### OS Level Memory Blocking
 
