@@ -2,13 +2,13 @@
 
 ## Proposal Concepts
 
-CoconutDB is distributed Key Value pair In-Memory DataBase (Optional strong consultancy).
+CoconutDB is a distributed Key Value pair In-Memory Data Store (Optional strong consultancy).
 
 ### Block-Shards Or Bucket
 
-Data **CoconutDB** this DataBase divided into many Block Shards to create performance and minimize the syc lock pauses.
+Data in **CoconutDB** Data Set, divided into many Block Shards to create performance and minimize the sync lock pauses.
 
-Block Shards are contains, keys with same **CRC16** hash.
+Block Shards contains keys with the same **CRC16** hash.
 
 | Block Shard of 0X0001                 |
 |---------------------------------------|
@@ -18,7 +18,7 @@ Block Shards are contains, keys with same **CRC16** hash.
 | Key: A-04 Which CRC-16(A-04) = 0X0001 |
 | Key: A-05 Which CRC-16(A-05) = 0X0001 |
 
-Commands are send and stored as an instruction with respect of client location and nanosecond timestamp.
+Commands are send and stored as an instruction with respect of client location and create timestamp in nanosecond.
 
 | hash key | Parent Key (string) | Sub Key (string) | Value (byte) | Creator (string) | Atomic Nano-Second (number) | Quorum (bool) |
 |----------|---------------------|------------------|--------------|------------------|-----------------------------|---------------|
@@ -32,7 +32,15 @@ Commands are send and stored as an instruction with respect of client location a
 once the instruction received it get sent to other replicas and flushed from instruction table to storage table (
 in-memory) and once it got quorum, it will be removed from instruction table.
 
-Commands are: _SET_, _GET_, _DEL_
+Commands (Instruction) are: _[SET]()_, _[GET]()_, _[DEL]()_
+
+### Block-Shards Sync Replicas
+
+1- Instruction received by client ie: `SET A=200` .
+2- DB broadcasts the instructions to all replicas along with server's timestamp in nanosecond, through gRPC stream.
+3- Re-Order the non-quorum record.
+
+#### Shard Sync Lock
 
 ### Block-Shards Meta Space
 
@@ -104,9 +112,6 @@ DB returns the latest attributes for given key sorted by arrival:
 | A::address   | city             | Los Angeles  |
 | A::address   | state            | CA           |
 
-### OS Level Memory Blocking
-
-technics to use for block-Shards:
 
 #### Memory Advice `madvise`
 
