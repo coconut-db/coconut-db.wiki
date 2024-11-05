@@ -10,13 +10,13 @@ Data in **CoconutDB** Data Set, divided into many Block Shards to create perform
 
 Block Shards contains keys with the same **CRC16** hash.
 
-| Block Shard of 0X0001                 |
-|---------------------------------------|
-| Key: A-01 Which CRC-16(A-01) = 0X0001 |
-| Key: A-02 Which CRC-16(A-02) = 0X0001 |
-| Key: A-03 Which CRC-16(A-03) = 0X0001 |
-| Key: A-04 Which CRC-16(A-04) = 0X0001 |
-| Key: A-05 Which CRC-16(A-05) = 0X0001 |
+| Block Shard of 0X0001                   |
+|-----------------------------------------|
+| Key: A-01 Which CRC-16(A-01) = `0X0001` |
+| Key: A-02 Which CRC-16(A-02) = `0X0001` |
+| Key: A-03 Which CRC-16(A-03) = `0X0001` |
+| Key: A-04 Which CRC-16(A-04) = `0X0001` |
+| Key: A-05 Which CRC-16(A-05) = `0X0001` |
 
 Commands are send and stored as an instruction with respect of client location and create timestamp in nanosecond.
 
@@ -25,9 +25,9 @@ Commands are send and stored as an instruction with respect of client location a
 | 0x1EA0   | A                   | name             | Jay          | Client_1         | ............123             | true          |
 | 0x1EA0   | A                   | last_name        | Ehsaniara    | Client_1         | ............123             | true          |
 | 0x1EA0   | A                   | job              | Engineer     | Client_1         | ............123             | true          |
-| 0x1EA0   | A                   | address          | [0x47C3]()   | Client_3         | ............125             | true          |
-| 0x47C3   | A::address          | city             | Los Angeles  | Client_3         | ............125             | true          |
-| 0x47C3   | A::address          | state            | CA           | Client_3         | ............125             | true          |
+| 0x1EA0   | A                   | address          | `0x47C3`     | Client_3         | ............125             | true          |
+| `0x47C3` | A::address          | city             | Los Angeles  | Client_3         | ............125             | true          |
+| `0x47C3` | A::address          | state            | CA           | Client_3         | ............125             | true          |
 
 once the instruction received it get sent to other replicas and flushed from instruction table to storage table (
 in-memory) and once it got quorum, it will be removed from instruction table.
@@ -111,7 +111,6 @@ DB returns the latest attributes for given key sorted by arrival:
 |--------------|------------------|--------------|
 | A::address   | city             | Los Angeles  |
 | A::address   | state            | CA           |
-
 
 #### Memory Advice `madvise`
 
