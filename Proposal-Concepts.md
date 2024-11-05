@@ -72,18 +72,18 @@ SET A::job=Engineer
 
 Data stored as instructions:
 
-| hash key | Parent Key (string) | Sub Key (string) | Value (byte) | creator  | Atomic Nano-Second (number) | Modify Operation [SET,DEL] |
-|----------|---------------------|------------------|--------------|----------|-----------------------------|----------------------------|
-| 0x1EA0   | A                   | name             | Jay          | Client_1 | ............123             | SET                        |
-| 0x1EA0   | A                   | last_name        | Ehsaniara    | Client_1 | ............123             | SET                        |
-| 0x1EA0   | A                   | job              | Engineer     | Client_1 | ............123             | SET                        |
-| 0x1EA0   | A                   | address          | [0x47C3]()   | Client_1 | ............125             | SET                        |
-| 0x47C3   | A::address          | city             | Los Angeles  | Client_1 | ............125             | SET                        |
-| 0x47C3   | A::address          | state            | CA           | Client_1 | ............125             | SET                        |
-| 0x1EA0   | A                   | job              | Developer    | Client_2 | ............126             | SET                        |
-| 0x1EA0   | A                   | job              | Manager      | Client_3 | ............127             | SET                        |
-| 0x1EA0   | A                   | job              | Coder        | Client_2 | ............128             | SET                        |
-| 0x1EA0   | A                   | job              | Engineer     | Client_1 | ............129             | SET                        |
+| hash key | Parent Key (string) | Sub Key (string) | Value (Node) | creator (Node)    | created timestamp (Node) | Modify Operation [SET,DEL] |
+|----------|---------------------|------------------|--------------|-------------------|--------------------------|----------------------------|
+| 0x1EA0   | A                   | name             | [Jay         | Host A / Client_1 | ............123 ]        | SET                        |
+| 0x1EA0   | A                   | last_name        | [Ehsaniara   | Host A / Client_1 | ............123 ]        | SET                        |
+| 0x1EA0   | A                   | job              | [Engineer    | Host A / Client_1 | ............123 ]        | SET                        |
+| 0x1EA0   | A                   | address          | [[0x47C3]()  | Host A / Client_1 | ............125 ]        | SET                        |
+| 0x47C3   | A::address          | city             | [Los Angeles | Host A / Client_1 | ............125 ]        | SET                        |
+| 0x47C3   | A::address          | state            | [CA          | Host A / Client_1 | ............125 ]        | SET                        |
+| 0x1EA0   | A                   | job              | [Developer   | Host B / Client_2 | ............126 ]        | SET                        |
+| 0x1EA0   | A                   | job              | [Manager     | Host C / Client_3 | ............127 ]        | SET                        |
+| 0x1EA0   | A                   | job              | [Coder       | Host B / Client_2 | ............128 ]        | SET                        |
+| 0x1EA0   | A                   | job              | [Engineer    | Host A / Client_1 | ............129 ]        | SET                        |
 
 Then Client runs the following CLI command:
 
@@ -93,7 +93,7 @@ GET A
 
 DB returns the latest attributes for given key sorted by arrival:
 
-| Key (string) | Sub Key (string) | Value (byte) |
+| Key (string) | Sub Key (string) | Value (Node) |
 |--------------|------------------|--------------|
 | A            | name             | Jay          |
 | A            | last_name        | Ehsaniara    |
@@ -107,10 +107,14 @@ GET A::address
 
 DB returns the latest attributes for given key sorted by arrival:
 
-| Key (string) | Sub Key (string) | Value (byte) |
+| Key (string) | Sub Key (string) | Value (Node) |
 |--------------|------------------|--------------|
 | A::address   | city             | Los Angeles  |
 | A::address   | state            | CA           |
+
+#### Nods
+
+Nodes are map of list which list is sorted by nanosecond timestamp
 
 #### Memory Advice `madvise`
 
