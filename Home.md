@@ -1,4 +1,4 @@
 Welcome to the coconut-db wiki!
 # Coconut DB
 
-[System Architecture Concepts](Proposal-Concepts)
+[System Architecture and Concepts](Proposal-Concepts)
