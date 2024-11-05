@@ -10,13 +10,13 @@ Data in **CoconutDB** Data Set, divided into many Block Shards to create perform
 
 Block Shards contains keys with the same **CRC16** hash.
 
-| Block Shard of 0X0001                   |
-|-----------------------------------------|
-| Key: A-01 Which CRC-16(A-01) = `0X0001` |
-| Key: A-02 Which CRC-16(A-02) = `0X0001` |
-| Key: A-03 Which CRC-16(A-03) = `0X0001` |
-| Key: A-04 Which CRC-16(A-04) = `0X0001` |
-| Key: A-05 Which CRC-16(A-05) = `0X0001` |
+| Block Shard of 0X0001                         |
+|-----------------------------------------------|
+| Key: `A-01 let's say CRC-16(A-01)` = `0X0001` |
+| Key: `A-02 let's say CRC-16(A-02)` = `0X0001` |
+| Key: `A-03 let's say CRC-16(A-03)` = `0X0001` |
+| Key: `A-04 let's say CRC-16(A-04)` = `0X0001` |
+| Key: `A-05 let's say CRC-16(A-05)` = `0X0001` |
 
 Commands are send and stored as an instruction with respect of client location and create timestamp in nanosecond.
 
