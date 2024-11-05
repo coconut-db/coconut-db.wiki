@@ -1,8 +1,8 @@
 # CoconutDB
 
-## Proposal Concepts
+## System Architecture and Concepts
 
-CoconutDB is a distributed Key Value pair In-Memory Data Store (Optional strong consultancy).
+CoconutDB is a distributed Key-Value pair In-Memory Data Store (Optional strong consultancy).
 
 ### Block-Shards Or Bucket
 
