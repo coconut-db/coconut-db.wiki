@@ -139,17 +139,20 @@ Scenario: `client1` created the record to a single host (A), then `host A` broad
 and this is how instruction table looks like for that node at `Host A`:
 
 ```text
-[K: "A::address", SK: "city"]
-[ 
-    { 179238499000010001 , "client1"       , "TG9zIEFuZ2VsZXM=" }
-]
+{
+    K: "A::address", 
+    SK: "city",
+    Sort: [ { 179238499000010001 , "client1"       , "TG9zIEFuZ2VsZXM=" } ]
+}
+
 ```
 at `Host B` and `Host C`:
 ```text
-[K: "A::address", SK: "city"]
-[ 
-    { 179238499000010001 , "hostA/client1" , "TG9zIEFuZ2VsZXM=" }
-]
+{
+    K: "A::address", 
+    SK: "city",
+    Sort: [ { 179238499000010001 , "hostA/client1" , "TG9zIEFuZ2VsZXM=" } ]
+}
 ```
 
 Scenario: client1 created the record to two hosts (A and B), then `host A` and `host B` broadcast the message to other
@@ -157,27 +160,36 @@ hosts.
 and this is how instruction table looks like for that node at `Host A`
 
 ```text
-[K: "A::address", SK: "city"]
-[ 
-    { 179238499000010001 , "client1"         , "TG9zIEFuZ2VsZXM=" }, 
-    { 179238499000010001 , "hostB/client1"   , "TG9zIEFuZ2VsZXM=" } // broadcast from host B, since client has created instruction for the host B as well
-]
+{
+    K: "A::address", 
+    SK: "city",
+    Sort: [ 
+        { 179238499000010001 , "client1"         , "TG9zIEFuZ2VsZXM=" }, 
+        { 179238499000010001 , "hostB/client1"   , "TG9zIEFuZ2VsZXM=" } // this from host B, since client1 has created instruction for the host B as well
+    ]
+}
 ```
 at `Host B` :
 ```text
-[K: "A::address", SK: "city"]
-[ 
-    { 179238499000010001 , "client1"         , "TG9zIEFuZ2VsZXM=" }, 
-    { 179238499000010001 , "hostA/client1"   , "TG9zIEFuZ2VsZXM=" } // broadcast from host A, since client has created instruction for the host A as well
-]
+{
+    K: "A::address", 
+    SK: "city",
+    Sort: [ 
+        { 179238499000010001 , "client1"         , "TG9zIEFuZ2VsZXM=" },// directly from client1
+        { 179238499000010001 , "hostA/client1"   , "TG9zIEFuZ2VsZXM=" } // this is from host A, since client1 has created instruction for the host A as well
+    ]
+}
 ```
 at `Host C` :
 ```text
-[K: "A::address", SK: "city"]
-[ 
-    { 179238499000010001 , "hostA/client1"   , "TG9zIEFuZ2VsZXM=" }, 
-    { 179238499000010001 , "hostB/client1"   , "TG9zIEFuZ2VsZXM=" }
-]
+{
+    K: "A::address", 
+    SK: "city",
+    Sort: [ 
+        { 179238499000010001 , "hostA/client1"   , "TG9zIEFuZ2VsZXM=" }, 
+        { 179238499000010001 , "hostB/client1"   , "TG9zIEFuZ2VsZXM=" }
+    ]
+}
 ```
 
 **Node:**
@@ -199,28 +211,37 @@ Scenario: `client1` created the record to a single host (A), then `host A` broad
 `host B` and `host C`)
 and this is how instruction table looks like for that node at `Host A`:
 ```text
-[K: "A::address", SK: "city"]
-[ 
-    { 179238499000010001 , "client1"             , "TG9zIEFuZ2VsZXM=" }, 
-    { 179238499000010001 , "hostB/hostA/client1" , "TG9zIEFuZ2VsZXM=" },
-    { 179238499000010001 , "hostC/hostA/client1" , "TG9zIEFuZ2VsZXM=" } 
-]
+{
+    K: "A::address", 
+    SK: "city",
+    Sort: [ 
+        { 179238499000010001 , "client1"             , "TG9zIEFuZ2VsZXM=" }, 
+        { 179238499000010001 , "hostB/hostA/client1" , "TG9zIEFuZ2VsZXM=" },
+        { 179238499000010001 , "hostC/hostA/client1" , "TG9zIEFuZ2VsZXM=" } 
+    ]
+}
 ```
 at `Host B`:
 ```text
-[K: "A::address", SK: "city"]
-[ 
-    { 179238499000010001 , "hostA/client1"       , "TG9zIEFuZ2VsZXM=" },
-    { 179238499000010001 , "hostC/hostA/client1" , "TG9zIEFuZ2VsZXM=" }
-]
+{
+    K: "A::address", 
+    SK: "city",
+    Sort: [ 
+        { 179238499000010001 , "hostA/client1"       , "TG9zIEFuZ2VsZXM=" },
+        { 179238499000010001 , "hostC/hostA/client1" , "TG9zIEFuZ2VsZXM=" }
+    ]
+}
 ```
 at `Host C`:
 ```text
-[K: "A::address", SK: "city"]
-[ 
-    { 179238499000010001 , "hostA/client1"       , "TG9zIEFuZ2VsZXM=" },
-    { 179238499000010001 , "hostB/hostA/client1" , "TG9zIEFuZ2VsZXM=" }
-]
+{
+    K: "A::address", 
+    SK: "city",
+    Sort: [ 
+        { 179238499000010001 , "hostA/client1"       , "TG9zIEFuZ2VsZXM=" },
+        { 179238499000010001 , "hostB/hostA/client1" , "TG9zIEFuZ2VsZXM=" }
+    ]
+}
 ```
 
 #### Memory Advice `madvise`
