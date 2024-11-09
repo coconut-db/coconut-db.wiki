@@ -112,9 +112,116 @@ DB returns the latest attributes for given key sorted by arrival:
 | A::address   | city             | Los Angeles  |
 | A::address   | state            | CA           |
 
-#### Nods
+#### Node
 
-Nodes are map of list which list is sorted by nanosecond timestamp
+Nodes are map of sorted list which sorted by nanosecond timestamp.
+
+[ { timestamp (number) , creator (string) , value (byte) } ]
+
+##### creator
+
+* `creator` is representing how instruction arrived to CoconutDB host.
+* `creator` field can have name of host and client id or just the host. If you have 3 hosts of CoconutDB and 3
+  application instances then it means you have 3 hosts and 3
+  clients.
+* `creator` is as part of record identifier in the host
+
+| creator (string) | description                                                                                                   |
+|------------------|---------------------------------------------------------------------------------------------------------------|
+| client1          | client 1 directly created the instruction in this a host                                                      | 
+| client2          | client 2 directly created the instruction in this a host                                                      | 
+| host1/client1    | client 1  created the instruction in the host 1 and this is replicated broadcast from the host 1 to this host | 
+
+Example: There are 3 hosts (A,B,C) and 3 application instances (client 1,2,3) here are example related to that:
+
+Scenario: `client1` created the record to a single host (A), then `host A` broadcast the message to other hosts (
+`host B` and `host C`)
+and this is how instruction table looks like for that node at `Host A`:
+
+```text
+[K: "A::address", SK: "city"]
+[ 
+    { 179238499000010001 , "client1"       , "TG9zIEFuZ2VsZXM=" }
+]
+```
+at `Host B` and `Host C`:
+```text
+[K: "A::address", SK: "city"]
+[ 
+    { 179238499000010001 , "hostA/client1" , "TG9zIEFuZ2VsZXM=" }
+]
+```
+
+Scenario: client1 created the record to two hosts (A and B), then `host A` and `host B` broadcast the message to other
+hosts.
+and this is how instruction table looks like for that node at `Host A`
+
+```text
+[K: "A::address", SK: "city"]
+[ 
+    { 179238499000010001 , "client1"         , "TG9zIEFuZ2VsZXM=" }, 
+    { 179238499000010001 , "hostB/client1"   , "TG9zIEFuZ2VsZXM=" } // broadcast from host B, since client has created instruction for the host B as well
+]
+```
+at `Host B` :
+```text
+[K: "A::address", SK: "city"]
+[ 
+    { 179238499000010001 , "client1"         , "TG9zIEFuZ2VsZXM=" }, 
+    { 179238499000010001 , "hostA/client1"   , "TG9zIEFuZ2VsZXM=" } // broadcast from host A, since client has created instruction for the host A as well
+]
+```
+at `Host C` :
+```text
+[K: "A::address", SK: "city"]
+[ 
+    { 179238499000010001 , "hostA/client1"   , "TG9zIEFuZ2VsZXM=" }, 
+    { 179238499000010001 , "hostB/client1"   , "TG9zIEFuZ2VsZXM=" }
+]
+```
+
+**Node:**
+
+* Value (byte)
+
+### Confidence level in the Node (CL)
+
+**Node:** It's available if you **enable** the strong consistency flag at the host level. In this case all broadcast
+instructions will be acknowledged by the receiver hosts.
+
+* Every record in the node increase the confident level to be Quorum
+* If there are 3 host then the CL should be 2 so it be accepted to be Quorum
+
+
+Example: There are 3 hosts (A,B,C) and 3 application instances (client 1,2,3) here are example related to that:
+
+Scenario: `client1` created the record to a single host (A), then `host A` broadcast the message to other hosts (
+`host B` and `host C`)
+and this is how instruction table looks like for that node at `Host A`:
+```text
+[K: "A::address", SK: "city"]
+[ 
+    { 179238499000010001 , "client1"             , "TG9zIEFuZ2VsZXM=" }, 
+    { 179238499000010001 , "hostB/hostA/client1" , "TG9zIEFuZ2VsZXM=" },
+    { 179238499000010001 , "hostC/hostA/client1" , "TG9zIEFuZ2VsZXM=" } 
+]
+```
+at `Host B`:
+```text
+[K: "A::address", SK: "city"]
+[ 
+    { 179238499000010001 , "hostA/client1"       , "TG9zIEFuZ2VsZXM=" },
+    { 179238499000010001 , "hostC/hostA/client1" , "TG9zIEFuZ2VsZXM=" }
+]
+```
+at `Host C`:
+```text
+[K: "A::address", SK: "city"]
+[ 
+    { 179238499000010001 , "hostA/client1"       , "TG9zIEFuZ2VsZXM=" },
+    { 179238499000010001 , "hostB/hostA/client1" , "TG9zIEFuZ2VsZXM=" }
+]
+```
 
 #### Memory Advice `madvise`
 
