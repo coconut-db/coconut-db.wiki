@@ -22,12 +22,12 @@ Commands are send and stored as an instruction with respect of client location a
 
 | hash key | Parent Key (string) | Sub Key (string) | Value (byte) | Creator (string) | Atomic Nano-Second (number) | Quorum (bool) |
 |----------|---------------------|------------------|--------------|------------------|-----------------------------|---------------|
-| 0x1EA0   | A                   | name             | Jay          | Client_1         | ............123             | true          |
-| 0x1EA0   | A                   | last_name        | Ehsaniara    | Client_1         | ............123             | true          |
-| 0x1EA0   | A                   | job              | Engineer     | Client_1         | ............123             | true          |
-| 0x1EA0   | A                   | address          | `0x47C3`     | Client_3         | ............125             | true          |
-| `0x47C3` | A::address          | city             | Los Angeles  | Client_3         | ............125             | true          |
-| `0x47C3` | A::address          | state            | CA           | Client_3         | ............125             | true          |
+| 0x1EA0   | A                   | name             | Jay          | Client1          | ............123             | true          |
+| 0x1EA0   | A                   | last_name        | Ehsaniara    | Client1          | ............123             | true          |
+| 0x1EA0   | A                   | job              | Engineer     | Client1          | ............123             | true          |
+| 0x1EA0   | A                   | address          | `0x47C3`     | Client3          | ............125             | true          |
+| `0x47C3` | A::address          | city             | Los Angeles  | Client3          | ............125             | true          |
+| `0x47C3` | A::address          | state            | CA           | Client3          | ............125             | true          |
 
 once the instruction received it get sent to other replicas and flushed from instruction table to storage table (
 in-memory) and once it got quorum, it will be removed from instruction table.
