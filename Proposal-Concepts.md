@@ -72,18 +72,18 @@ SET A::job=Engineer
 
 Data stored as instructions:
 
-| hash key | Parent Key (string) | Sub Key (string) | Value (Node) | creator (Node)    | created timestamp (Node) | Modify Operation [SET,DEL] |
-|----------|---------------------|------------------|--------------|-------------------|--------------------------|----------------------------|
-| 0x1EA0   | A                   | name             | [Jay         | Host A / Client_1 | ............123 ]        | SET                        |
-| 0x1EA0   | A                   | last_name        | [Ehsaniara   | Host A / Client_1 | ............123 ]        | SET                        |
-| 0x1EA0   | A                   | job              | [Engineer    | Host A / Client_1 | ............123 ]        | SET                        |
-| 0x1EA0   | A                   | address          | [[0x47C3]()  | Host A / Client_1 | ............125 ]        | SET                        |
-| 0x47C3   | A::address          | city             | [Los Angeles | Host A / Client_1 | ............125 ]        | SET                        |
-| 0x47C3   | A::address          | state            | [CA          | Host A / Client_1 | ............125 ]        | SET                        |
-| 0x1EA0   | A                   | job              | [Developer   | Host B / Client_2 | ............126 ]        | SET                        |
-| 0x1EA0   | A                   | job              | [Manager     | Host C / Client_3 | ............127 ]        | SET                        |
-| 0x1EA0   | A                   | job              | [Coder       | Host B / Client_2 | ............128 ]        | SET                        |
-| 0x1EA0   | A                   | job              | [Engineer    | Host A / Client_1 | ............129 ]        | SET                        |
+| hash key | Parent Key (string) | Sub Key (string) | Value (Node) | creator (Node) | created timestamp (Node) | Modify Operation [SET,DEL] |
+|----------|---------------------|------------------|--------------|----------------|--------------------------|----------------------------|
+| 0x1EA0   | A                   | name             | [Jay         | HostA/Client1  | ............123 ]        | SET                        |
+| 0x1EA0   | A                   | last_name        | [Ehsaniara   | HostA/Client1  | ............123 ]        | SET                        |
+| 0x1EA0   | A                   | job              | [Engineer    | HostA/Client1  | ............123 ]        | SET                        |
+| 0x1EA0   | A                   | address          | [[0x47C3]()  | HostA/Client1  | ............125 ]        | SET                        |
+| 0x47C3   | A::address          | city             | [Los Angeles | HostA/Client1  | ............125 ]        | SET                        |
+| 0x47C3   | A::address          | state            | [CA          | HostA/Client1  | ............125 ]        | SET                        |
+| 0x1EA0   | A                   | job              | [Developer   | HostB/Client2  | ............126 ]        | SET                        |
+| 0x1EA0   | A                   | job              | [Manager     | HostC/Client3  | ............127 ]        | SET                        |
+| 0x1EA0   | A                   | job              | [Coder       | HostB/Client2  | ............128 ]        | SET                        |
+| 0x1EA0   | A                   | job              | [Engineer    | HostA/Client1  | ............129 ]        | SET                        |
 
 Then Client runs the following CLI command:
 
@@ -146,7 +146,9 @@ and this is how instruction table looks like for that node at `Host A`:
 }
 
 ```
+
 at `Host B` and `Host C`:
+
 ```text
 {
     K: "A::address", 
@@ -169,7 +171,9 @@ and this is how instruction table looks like for that node at `Host A`
     ]
 }
 ```
+
 at `Host B` :
+
 ```text
 {
     K: "A::address", 
@@ -180,7 +184,9 @@ at `Host B` :
     ]
 }
 ```
+
 at `Host C` :
+
 ```text
 {
     K: "A::address", 
@@ -204,12 +210,12 @@ instructions will be acknowledged by the receiver hosts.
 * Every record in the node increase the confident level to be Quorum
 * If there are 3 host then the CL should be 2 so it be accepted to be Quorum
 
-
 Example: There are 3 hosts (A,B,C) and 3 application instances (client 1,2,3) here are example related to that:
 
 Scenario: `client1` created the record to a single host (A), then `host A` broadcast the message to other hosts (
 `host B` and `host C`)
 and this is how instruction table looks like for that node at `Host A`:
+
 ```text
 {
     K: "A::address", 
@@ -221,7 +227,9 @@ and this is how instruction table looks like for that node at `Host A`:
     ]
 }
 ```
+
 at `Host B`:
+
 ```text
 {
     K: "A::address", 
@@ -232,7 +240,9 @@ at `Host B`:
     ]
 }
 ```
+
 at `Host C`:
+
 ```text
 {
     K: "A::address", 
