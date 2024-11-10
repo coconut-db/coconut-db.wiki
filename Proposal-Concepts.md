@@ -116,7 +116,15 @@ DB returns the latest attributes for given key sorted by arrival:
 
 Nodes are map of sorted list which sorted by nanosecond timestamp.
 
-[ { timestamp (number) , creator (string) , value (byte) } ]
+```text
+{
+    ...
+    Sort: [ 
+            { timestamp (number) , creator (string) , value (byte) } 
+        ]
+    ...
+}
+```
 
 ##### creator
 
@@ -132,11 +140,10 @@ Nodes are map of sorted list which sorted by nanosecond timestamp.
 | client2          | client 2 directly created the instruction in this a host                                                      | 
 | host1/client1    | client 1  created the instruction in the host 1 and this is replicated broadcast from the host 1 to this host | 
 
-Example: There are 3 hosts (A,B,C) and 3 application instances (client 1,2,3) here are example related to that:
+### Example 
+There are 3 hosts (A,B,C) and 3 application instances (client 1,2,3) here are example related to that:
 
-Scenario: `client1` created the record to a single host (A), then `host A` broadcast the message to other hosts (
-`host B` and `host C`)
-and this is how instruction table looks like for that node at `Host A`:
+#### Scenario: `client1` created the record to a single host (A), then `host A` broadcast the message to other hosts (`host B` and `host C`) and this is how instruction table looks like for that node at `Host A`:
 
 ```text
 {
@@ -157,7 +164,7 @@ at `Host B` and `Host C`:
 }
 ```
 
-Scenario: client1 created the record to two hosts (A and B), then `host A` and `host B` broadcast the message to other
+#### Scenario: client1 created the record to two hosts (A and B), then `host A` and `host B` broadcast the message to other
 hosts.
 and this is how instruction table looks like for that node at `Host A`
 
@@ -198,13 +205,10 @@ at `Host C` :
 }
 ```
 
-**Node:**
-
-* Value (byte)
 
 ### Confidence level in the Node (CL)
 
-**Node:** It's available if you **enable** the strong consistency flag at the host level. In this case all broadcast
+> **Node:** It's available if you **enable** the strong consistency flag at the host level. In this case all broadcast
 instructions will be acknowledged by the receiver hosts.
 
 * Every record in the node increase the confident level to be Quorum
