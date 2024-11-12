@@ -75,7 +75,7 @@ Data stored as instructions:
 | 0x1EA0   | A                   | last_name        | [Ehsaniara   | HostA/Client1  | ............123 ]        | SET                        |
 | 0x1EA0   | A                   | job              | [Engineer    | HostA/Client1  | ............123 ]        | SET                        |
 | 0x1EA0   | A                   | address          | [[0x47C3]()  | HostA/Client1  | ............125 ]        | SET                        |
-| 0x47C3   | A::address          | city             | [Los Angeles | HostA/Client1  | ............125 ]        | SET                        |
+| 0x47C3   | A::address          | city             | [LA          | HostA/Client1  | ............125 ]        | SET                        |
 | 0x47C3   | A::address          | state            | [CA          | HostA/Client1  | ............125 ]        | SET                        |
 | 0x1EA0   | A                   | job              | [Developer   | HostB/Client2  | ............126 ]        | SET                        |
 | 0x1EA0   | A                   | job              | [Manager     | HostC/Client3  | ............127 ]        | SET                        |
