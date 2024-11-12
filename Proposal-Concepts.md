@@ -1,10 +1,8 @@
-# CoconutDB
-
-## System Architecture and Concepts
+# System Architecture and Concepts
 
 CoconutDB is a distributed Key-Value pair In-Memory Data Store (Optional strong consultancy).
 
-### Block-Shards Or Bucket
+## Block-Shards Or Bucket
 
 Data in **CoconutDB** Data Set, divided into many Block Shards to create performance and minimize the sync lock pauses.
 
@@ -34,13 +32,12 @@ in-memory) and once it got quorum, it will be removed from instruction table.
 
 Commands (Instruction) are: _[SET]()_, _[GET]()_, _[DEL]()_
 
-### Block-Shards Sync Replicas
+## Block-Shards Sync Replicas
 
-1- Instruction received by client ie: `SET A=200` .
-2- DB broadcasts the instructions to all replicas along with server's timestamp in nanosecond, through gRPC stream.
-3- Re-Order the non-quorum record.
+- Instruction received by client ie: `SET A=200` .
+- DB broadcasts the instructions to all replicas along with server's timestamp in nanosecond, through gRPC stream.
 
-#### Shard Sync Lock
+### Shard Sync Lock
 
 ### Block-Shards Meta Space
 
@@ -126,7 +123,7 @@ Nodes are map of sorted list which sorted by nanosecond timestamp.
 }
 ```
 
-##### creator
+### creator
 
 * `creator` is representing how instruction arrived to CoconutDB host.
 * `creator` field can have name of host and client id or just the host. If you have 3 hosts of CoconutDB and 3
@@ -143,7 +140,8 @@ Nodes are map of sorted list which sorted by nanosecond timestamp.
 ### Example 
 There are 3 hosts (A,B,C) and 3 application instances (client 1,2,3) here are example related to that:
 
-#### Scenario: `client1` created the record to a single host (A), then `host A` broadcast the message to other hosts (`host B` and `host C`) and this is how instruction table looks like for that node at `Host A`:
+#### Scenario
+`client1` created the record to a single host (A), then `host A` broadcast the message to other hosts (`host B` and `host C`) and this is how instruction table looks like for that node at `Host A`:
 
 ```text
 {
@@ -164,7 +162,8 @@ at `Host B` and `Host C`:
 }
 ```
 
-#### Scenario: client1 created the record to two hosts (A and B), then `host A` and `host B` broadcast the message to other
+#### Scenario
+client1 created the record to two hosts (A and B), then `host A` and `host B` broadcast the message to other
 hosts.
 and this is how instruction table looks like for that node at `Host A`
 
@@ -206,7 +205,7 @@ at `Host C` :
 ```
 
 
-### Confidence level in the Node (CL)
+## Node Confidence Level (CL)
 
 > **Node:** It's available if you **enable** the strong consistency flag at the host level. In this case all broadcast
 instructions will be acknowledged by the receiver hosts.
@@ -214,9 +213,11 @@ instructions will be acknowledged by the receiver hosts.
 * Every record in the node increase the confident level to be Quorum
 * If there are 3 host then the CL should be 2 so it be accepted to be Quorum
 
-Example: There are 3 hosts (A,B,C) and 3 application instances (client 1,2,3) here are example related to that:
+### Example 
+There are 3 hosts (A,B,C) and 3 application instances (client 1,2,3) here are example related to that:
 
-Scenario: `client1` created the record to a single host (A), then `host A` broadcast the message to other hosts (
+#### Scenario
+`client1` created the record to a single host (A), then `host A` broadcast the message to other hosts (
 `host B` and `host C`)
 and this is how instruction table looks like for that node at `Host A`:
 
@@ -258,7 +259,7 @@ at `Host C`:
 }
 ```
 
-#### Memory Advice `madvise`
+## Memory Advice `madvise`
 
 The madvise system call allows you to provide the OS with hints about memory usage, which can optimize how memory is
 handled. For instance, `MADV_SEQUENTIAL` can inform the OS that memory will be accessed sequentially, potentially
@@ -287,7 +288,7 @@ log.Fatalf("munmap failed: %v", err)
 }
 ```
 
-#### Locking Pages in Memory `mlock` and `munlock`
+## Locking Pages in Memory `mlock` and `munlock`
 
 The `mlock` function locks specific pages in memory, preventing them from being swapped to disk. This can be important
 for applications requiring low-latency access to data.
