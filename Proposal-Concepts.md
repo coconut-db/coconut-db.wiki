@@ -24,7 +24,7 @@ Commands are send and stored as an instruction with respect of client location a
 | 0x1EA0   | A                   | last_name        | Ehsaniara    | Client1          | ............123             | true          |
 | 0x1EA0   | A                   | job              | Engineer     | Client1          | ............123             | true          |
 | 0x1EA0   | A                   | address          | `0x47C3`     | Client3          | ............125             | true          |
-| `0x47C3` | A::address          | city             | Los Angeles  | Client3          | ............125             | true          |
+| `0x47C3` | A::address          | city             | LA           | Client3          | ............125             | true          |
 | `0x47C3` | A::address          | state            | CA           | Client3          | ............125             | true          |
 
 once the instruction received it get sent to other replicas and flushed from instruction table to storage table (
@@ -58,7 +58,7 @@ Client runs the following CLI commands:
 ````text
 SET A::name=Jay , A::last_name=Ehsaniara , A::job=Engineer
 
-SET A::address::city=Los Angeles
+SET A::address::city=LA
 SET A::address::state=CA
 
 SET A::job=Developer
@@ -95,7 +95,7 @@ DB returns the latest attributes for given key sorted by arrival:
 | A            | name             | Jay          |
 | A            | last_name        | Ehsaniara    |
 | A            | job              | Engineer     |
-| A::address   | city             | Los Angeles  |
+| A::address   | city             | LA           |
 | A::address   | state            | CA           |
 
 ````text
@@ -106,7 +106,7 @@ DB returns the latest attributes for given key sorted by arrival:
 
 | Key (string) | Sub Key (string) | Value (Node) |
 |--------------|------------------|--------------|
-| A::address   | city             | Los Angeles  |
+| A::address   | city             | LA           |
 | A::address   | state            | CA           |
 
 #### Node
@@ -137,11 +137,14 @@ Nodes are map of sorted list which sorted by nanosecond timestamp.
 | client2          | client 2 directly created the instruction in this a host                                                      | 
 | host1/client1    | client 1  created the instruction in the host 1 and this is replicated broadcast from the host 1 to this host | 
 
-### Example 
+### Example
+
 There are 3 hosts (A,B,C) and 3 application instances (client 1,2,3) here are example related to that:
 
 #### Scenario
-`client1` created the record to a single host (A), then `host A` broadcast the message to other hosts (`host B` and `host C`) and this is how instruction table looks like for that node at `Host A`:
+
+`client1` created the record to a single host (A), then `host A` broadcast the message to other hosts (`host B` and
+`host C`) and this is how instruction table looks like for that node at `Host A`:
 
 ```text
 {
@@ -163,6 +166,7 @@ at `Host B` and `Host C`:
 ```
 
 #### Scenario
+
 client1 created the record to two hosts (A and B), then `host A` and `host B` broadcast the message to other
 hosts.
 and this is how instruction table looks like for that node at `Host A`
@@ -204,19 +208,20 @@ at `Host C` :
 }
 ```
 
-
 ## Node Confidence Level (CL)
 
 > **Node:** It's available if you **enable** the strong consistency flag at the host level. In this case all broadcast
-instructions will be acknowledged by the receiver hosts.
+> instructions will be acknowledged by the receiver hosts.
 
 * Every record in the node increase the confident level to be Quorum
 * If there are 3 host then the CL should be 2 so it be accepted to be Quorum
 
-### Example 
+### Example
+
 There are 3 hosts (A,B,C) and 3 application instances (client 1,2,3) here are example related to that:
 
 #### Scenario
+
 `client1` created the record to a single host (A), then `host A` broadcast the message to other hosts (
 `host B` and `host C`)
 and this is how instruction table looks like for that node at `Host A`:
