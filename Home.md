@@ -9,14 +9,6 @@ Welcome to the coconut-db wiki!
 
 ### Commit and Flush
 
-### Replication
-
-### Leader Election
-
-### Quorum (100% Consensus)
-
-### Voting and Timeout
-
 ## CLI
 
 ### Create Cluster
