@@ -3,7 +3,7 @@ Welcome to the coconut-db wiki!
 
 ### [Architecture and Concepts](Proposal-Concepts)
 
-### Clock Synchronization
+### [Clock Synchronization](Clock-Synchronization)
 
 ### Hot and Cold Storage
 
