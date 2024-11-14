@@ -3,6 +3,8 @@ Welcome to the coconut-db wiki!
 
 ### [Architecture and Concepts](Proposal-Concepts)
 
+### Clock Synchronization
+
 ### Hot and Cold Storage
 
 ### Commit and Flush
@@ -19,6 +21,6 @@ Welcome to the coconut-db wiki!
 
 ### Create Cluster
 
-#### Create custom Image on your AWS
+#### Create a custom Image on your AWS
 
 #### Prevision through AWS On-Demand instances
