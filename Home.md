@@ -13,6 +13,4 @@ Welcome to the coconut-db wiki!
 
 ### Create Cluster
 
-#### Create a custom Image on your AWS
-
-#### Prevision through AWS On-Demand instances
+#### Prevision through AWS instances
