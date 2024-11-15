@@ -5,6 +5,8 @@ Welcome to the coconut-db wiki!
 
 ### [Clock Synchronization](Clock-Synchronization)
 
+### Network Delays
+
 ### Hot and Cold Storage
 
 ### Commit and Flush
