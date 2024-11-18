@@ -264,6 +264,19 @@ at `Host C`:
 }
 ```
 
+# Client
+## SET
+`SET` to set new value of override an existing value of the given key on a host.
+
+## GSET
+`GSET` to set new value of override an existing value of the given key on more than one host. Shard for the given Key will be locked until the acknowledgment from all requested hosts arrive. 
+
+## GET
+
+
+## DEL
+
+
 ## Memory Advice `madvise`
 
 The madvise system call allows you to provide the OS with hints about memory usage, which can optimize how memory is
